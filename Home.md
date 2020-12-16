@@ -1,107 +1,45 @@
-[[_TOC_]] 
+- [Threads API](#)
+  * [All Threads](#Threads)
+    + [api](#GET-API)
+    + [DDL](#DDL1)
+  * [Threads for certain user](#Threads-for-certain-user)
+    + [api](#GET-API2)
+    + [DDL](#DDL2)
+  * [Messages](#Messages)
+    + [api](#GET-API3)
+    + [DDL](#DDL3)
+
 
 # Threads
 
  ## GET API - All Threads
  /sap/opu/odata/sap/ZGW_MESSAGE_CR51_SRV/ZDDL_ALL_THREADS
 
+ ## DDL1
 | DDL | ZDDL_ALL_THREADS|
 |--|--|
 | SQL VIEW| ZVALLTHRDS|
 
 
-# Search helps
 
+# Threads for certain user
 
+ ## GET API2
+ /sap/opu/odata/sap/ZGW_MESSAGE_CR51_SRV/ZDDL_ALL_THREADS
 
-## GET API - Contract category
-https://mybl-web-dev.mydibel.be/sap/opu/odata/sap/ZZ1_POTATO_CONTRACT/ContractCategorySH?sap-client=210&saml2=disabled&$format=json
-
-|  DDL| ZZ1_I_CNTRCT_CAT_SH |
+ ## DDL2
+| DDL | ZDDL_THREADS|
 |--|--|
-|  SQL VIEW| ZVCNTRCTCATSH |
+| SQL VIEW| ZVTHREADS|
 
-CDS details in [section 1.2.3.1](https://delawareconsulting.sharepoint.com/:w:/s/Mydibel-MyERP/EQRMHQ0CfMNFqaZRggDL6xoBekS1Bv4vMKwKLazq_NFfHg?e=GSwoh7) of spec
+# Messages
 
-## GET API - Contract type
-https://mybl-web-dev.mydibel.be/sap/opu/odata/sap/ZZ1_POTATO_CONTRACT/ContractTypeSH?sap-client=210&saml2=disabled&$format=json
+ ## GET API3
+ /sap/opu/odata/sap/ZGW_MESSAGE_CR51_SRV/ZDDL_THREADS(Messagethread=guid'000d3ab3-1804-1eeb-8ef6-25eb1ad8c84f',MessageID=guid'000d3ab3-1804-1eeb-8ef6-277801f6c84f',ReceiverID=guid'000d3ab3-1804-1eeb-8ef6-277801f6e84f')/to_Messages
 
-|  DDL| ZZ1_I_CNTRCT_TYPE_SH |
+## DDL3
+| DDL | ZDDL_MESSAGES|
 |--|--|
-|  SQL VIEW| ZVCNTRCTTYPESH |
-
-CDS details in [section 1.2.4.1](https://delawareconsulting.sharepoint.com/:w:/s/Mydibel-MyERP/EQRMHQ0CfMNFqaZRggDL6xoBekS1Bv4vMKwKLazq_NFfHg?e=GSwoh7) of spec
-
-## GET API - Season
-https://mybl-web-dev.mydibel.be/sap/opu/odata/sap/ZZ1_POTATO_CONTRACT/SeasonSH?sap-client=210&saml2=disabled&$format=json
-
-|  DDL| ZZ1_I_SEASON_SH |
-|--|--|
-|  SQL VIEW| ZVSEASONSH |
-
-CDS details in [section 1.2.6.1](https://delawareconsulting.sharepoint.com/:w:/s/Mydibel-MyERP/EQRMHQ0CfMNFqaZRggDL6xoBekS1Bv4vMKwKLazq_NFfHg?e=GSwoh7) of spec
-
-## GET API - Supplier 
-https://mybl-web-dev.mydibel.be/sap/opu/odata/sap/ZZ1_POTATO_CONTRACT/SupplierSH?sap-client=210&saml2=disabled&$format=json
-
-|  DDL| ZZ1_I_SUPPLIER_SH |
-|--|--|
-|  SQL VIEW| ZVSUPPLIERSH |
-
-CDS details in [section 1.2.9.1](https://delawareconsulting.sharepoint.com/:w:/s/Mydibel-MyERP/EQRMHQ0CfMNFqaZRggDL6xoBekS1Bv4vMKwKLazq_NFfHg?e=GSwoh7) of spec
-
-This Supplier search help also contains the **defaults values** for 
-* Agronomist ( & full name )
-* Payment terms
-* Incoterms
-* Incoterms location
+| SQL VIEW| ZVMSG|
 
 
-## GET API - Agronomist
-https://mybl-web-dev.mydibel.be/sap/opu/odata/sap/ZZ1_POTATO_CONTRACT/AgronomistSH?sap-client=210&saml2=disabled&$format=json
-
-|  DDL| ZZ1_I_AGRONOMIST_SH |
-|--|--|
-|  SQL VIEW| ZVAGRNMSTSH |
-
-CDS details in [section 1.2.10.1](https://delawareconsulting.sharepoint.com/:w:/s/Mydibel-MyERP/EQRMHQ0CfMNFqaZRggDL6xoBekS1Bv4vMKwKLazq_NFfHg?e=GSwoh7) of spec
-
-## GET API - Payment terms
-https://mybl-web-dev.mydibel.be/sap/opu/odata/sap/ZZ1_POTATO_CONTRACT/PaymentTermsSH?sap-client=210&saml2=disabled&$format=json
-
-|  DDL| ZZ1_I_PAYMENTTERMS_SH |
-|--|--|
-|  SQL VIEW| ZVPAYTERMSSH |
-
-CDS details in [section 1.2.11.2](https://delawareconsulting.sharepoint.com/:w:/s/Mydibel-MyERP/EQRMHQ0CfMNFqaZRggDL6xoBekS1Bv4vMKwKLazq_NFfHg?e=GSwoh7) of spec
-
-
-## GET API - Incoterms
-https://mybl-web-dev.mydibel.be/sap/opu/odata/sap/ZZ1_POTATO_CONTRACT/IncotermsSH?sap-client=210&saml2=disabled&$format=json
-
-|  DDL| ZZ1_I_INCOTERMS_SH |
-|--|--|
-|  SQL VIEW| ZVINCOTERMSSH |
-
-CDS details in [section 1.2.11.3](https://delawareconsulting.sharepoint.com/:w:/s/Mydibel-MyERP/EQRMHQ0CfMNFqaZRggDL6xoBekS1Bv4vMKwKLazq_NFfHg?e=GSwoh7) of spec
-
-
-## GET API - Currency
-https://mybl-web-dev.mydibel.be/sap/opu/odata/sap/ZZ1_POTATO_CONTRACT/CurrencySH?sap-client=210&saml2=disabled&$format=json
-
-|  DDL| ZZ1_I_CURRENCY_SH |
-|--|--|
-|  SQL VIEW| ZVCURRENCYSH |
-
-CDS details in [section 1.2.13.1](https://delawareconsulting.sharepoint.com/:w:/s/Mydibel-MyERP/EQRMHQ0CfMNFqaZRggDL6xoBekS1Bv4vMKwKLazq_NFfHg?e=GSwoh7) of spec
-
-
-## GET API - Unit of measure
-https://mybl-web-dev.mydibel.be/sap/opu/odata/sap/ZZ1_POTATO_CONTRACT/UnitofMeasureSH?sap-client=210&saml2=disabled&$format=json
-
-|  DDL| ZZ1_I_UOM_SH |
-|--|--|
-|  SQL VIEW| ZVUOMSH |
-
-
-CDS details in [section 1.2.13.2](https://delawareconsulting.sharepoint.com/:w:/s/Mydibel-MyERP/EQRMHQ0CfMNFqaZRggDL6xoBekS1Bv4vMKwKLazq_NFfHg?e=GSwoh7) of spec
